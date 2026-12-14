@@ -3,6 +3,8 @@ import { captureCommand } from "./capture.ts";
 import { doctorCommand } from "./doctor.ts";
 import { loginCommand } from "./login.ts";
 import { newCommand } from "./new.ts";
+import { voiceCommand } from "./voice.ts";
+import { voicesCommand } from "./voices.ts";
 
 /** Every demoreel command, in the order `--help` lists them. */
 export const COMMANDS: Record<string, Command> = {
@@ -10,4 +12,6 @@ export const COMMANDS: Record<string, Command> = {
   new: newCommand,
   login: loginCommand,
   capture: captureCommand,
+  voice: voiceCommand,
+  voices: voicesCommand,
 };
