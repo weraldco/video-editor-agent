@@ -1,0 +1,74 @@
+<template>
+  <!--
+    demoreel capture scene: a recorded take on a framed stage, with the planned camera and cursor.
+    - "take" (data-var-src): the take, e.g. assets/ui/<flow-id>/take.mp4.
+    - #capture-take data-media-start: where this scene starts inside the take (seconds); the camera and
+      cursor read it, so one take can feed several scenes. data-duration = the host's slot.
+    - #capture-zoomplan: paste assets/ui/<flow-id>/zoomplan.json here (renders never fetch).
+    Rename every "capture" id together (host id, data-composition-id, timeline key, element prefixes)
+    when a film has more than one capture scene.
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="capture"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"take","type":"string","label":"Take","default":"assets/ui/demo/take.mp4"}]'
+  >
+    <div id="capture-backdrop" class="dr-backdrop" data-layout-ignore></div>
+    <div id="capture-stage" class="dr-stage" data-layout-allow-overflow>
+      <div id="capture-cam" class="dr-cam">
+        <video id="capture-take" class="clip dr-take" src="assets/ui/demo/take.mp4" data-var-src="take" data-start="0" data-duration="8" data-media-start="0" data-track-index="0" muted playsinline></video>
+        <div id="capture-cursor" class="dr-cursor">
+          <div class="dr-cursor-ripple"></div>
+          <div class="dr-cursor-body"><img src="kit/assets/cursor.svg" alt="" /></div>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" id="capture-zoomplan">
+      {
+        "viewport": { "w": 1440, "h": 900, "scale": 2 },
+        "stage": { "pad": 96, "scale": 1.2 },
+        "camera": [
+          { "t": 0, "dur": 0, "x": 720, "y": 450, "zoom": 1, "ease": "none", "readable": false },
+          { "t": 1.4, "dur": 0.5, "x": 720, "y": 300, "zoom": 1.548, "ease": "power3.inOut", "readable": true },
+          { "t": 5.2, "dur": 0.5, "x": 720, "y": 450, "zoom": 1, "ease": "power2.inOut", "readable": false }
+        ],
+        "cursor": [
+          { "t": 0.9, "dur": 0.15, "x": 880, "y": 420, "action": "show" },
+          { "t": 1.47, "dur": 0.45, "x": 720, "y": 300, "action": "move" },
+          { "t": 1.92, "dur": 0.1, "x": 720, "y": 300, "action": "down" },
+          { "t": 2.02, "dur": 0.1, "x": 720, "y": 300, "action": "up" }
+        ]
+      }
+    </script>
+  </div>
+  <script>
+    (function () {
+      const plan = JSON.parse(document.getElementById("capture-zoomplan").textContent);
+      const host = document.querySelector('[data-composition-id="capture"]');
+      const W = Number((host && host.dataset.width) || 1920);
+      const H = Number((host && host.dataset.height) || 1080);
+      const stage = { w: plan.viewport.w * plan.stage.scale, h: plan.viewport.h * plan.stage.scale, scale: plan.stage.scale };
+      const box = document.getElementById("capture-stage");
+      Object.assign(box.style, { left: `${(W - stage.w) / 2}px`, top: `${(H - stage.h) / 2}px`, width: `${stage.w}px`, height: `${stage.h}px` });
+      const cam = document.getElementById("capture-cam");
+      Object.assign(cam.style, { width: `${stage.w}px`, height: `${stage.h}px` });
+      const offset = Number(document.getElementById("capture-take").dataset.mediaStart || 0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(box, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+      DemoReel.applyCamera(tl, cam, plan.camera, stage, plan.viewport, offset);
+      DemoReel.applyCursor(tl, document.getElementById("capture-cursor"), plan.cursor, stage, plan.viewport, offset);
+      window.__timelines["capture"] = tl;
+    })();
+  </script>
+</template>

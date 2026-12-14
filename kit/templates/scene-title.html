@@ -1,0 +1,69 @@
+<template>
+  <!-- demoreel title scene. Copy: data-var-text "headline" and "subhead". Entrance presets: stagger, mask, scale. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #title-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(55% 45% at 50% 58%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%);
+    }
+    #title-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 0 12%;
+      text-align: center;
+    }
+    #title-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 104px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    #title-headline .dr-word {
+      display: inline-block;
+    }
+    #title-sub {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="title"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Your product, in one line"},{"id":"subhead","type":"string","label":"Subhead","default":"What it does for the viewer, in one sentence."}]'
+  >
+    <div id="title-glow" data-layout-ignore></div>
+    <div id="title-copy" class="clip" data-start="0" data-duration="3" data-track-index="0">
+      <div id="title-wrap">
+        <h1 id="title-headline" data-var-text="headline">Your product, in one line</h1>
+        <p id="title-sub" data-var-text="subhead">What it does for the viewer, in one sentence.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#title-glow", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0);
+      DemoReel.titleIn(tl, document.getElementById("title-headline"), "stagger", 0.25);
+      DemoReel.titleIn(tl, document.getElementById("title-sub"), "mask", 0.45);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <!--
+    demoreel captions: every caption group on one captions host. Paste assets/vo/captions.json into
+    #captions-words (absolute film times; renders never fetch). Keep the host at data-start 0 spanning the
+    whole film, and #captions-layer's data-duration equal to it.
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="captions-layer" class="clip dr-captions" data-start="0" data-duration="14" data-track-index="0"></div>
+    <script type="application/json" id="captions-words">[]</script>
+  </div>
+  <script>
+    (function () {
+      const words = JSON.parse(document.getElementById("captions-words").textContent);
+      const tl = gsap.timeline({ paused: true });
+      DemoReel.mountCaptions(tl, document.getElementById("captions-layer"), DemoReel.groupCaptions(words));
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

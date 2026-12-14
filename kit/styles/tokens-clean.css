@@ -1,0 +1,16 @@
+/* demoreel "clean" style tokens. Swap values per brand; templates only use these variables.
+   Inter is bundled with HyperFrames (400, 700, 900), so it resolves by name in every render. */
+:root {
+  --bg: #0b0d12;
+  --bg-raised: #151a24;
+  --ink: #f5f7fb;
+  --muted: #a3acbb;
+  --accent: #7c93ff;
+  --accent-ink: #0b0d12;
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --radius-stage: 20px;
+  --stage-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --caption-ink: #ffffff;
+  --caption-size: 64px;
+}

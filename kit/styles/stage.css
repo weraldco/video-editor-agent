@@ -1,0 +1,67 @@
+/* The stage: the captured take, framed, with a camera inside it and the cursor riding the camera.
+   Sizes and positions of .dr-stage and .dr-cam are set by the scene script from zoomplan.json.
+   No CSS transforms here: GSAP owns transforms on .dr-cam, .dr-cursor and .dr-cursor-body. */
+.dr-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.dr-stage {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius-stage);
+  box-shadow: var(--stage-shadow);
+  background: #000;
+}
+
+.dr-cam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.dr-take {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dr-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.dr-cursor-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 2px 2px;
+}
+
+.dr-cursor-body img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dr-cursor-ripple {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 70%, white);
+  opacity: 0;
+}

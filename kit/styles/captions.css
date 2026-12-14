@@ -1,0 +1,47 @@
+/* One caption group at a time, centred on a full-width line (never left:50% + translate). Groups start
+   hidden; mountCaptions shows and hard-hides each one on the timeline. */
+.dr-captions {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dr-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 96px;
+  padding: 0 10%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--caption-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--caption-ink);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 6px 28px rgba(0, 0, 0, 0.55);
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* A scrim sized to the text, never a full-width bar: keeps captions legible over bright footage. */
+.dr-caption-line {
+  padding: 0.06em 0.32em 0.1em;
+  border-radius: 0.28em;
+  background: rgba(11, 13, 18, 0.62);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.dr-caption-word[data-active="true"] {
+  color: var(--accent);
+}
+
+/* 9:16: keep the caption's bottom edge at least 672 px above the frame bottom (every platform's safe area). */
+@media (max-aspect-ratio: 1/1) {
+  .dr-caption {
+    bottom: 680px;
+    padding: 0 7%;
+  }
+}
