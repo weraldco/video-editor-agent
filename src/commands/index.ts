@@ -2,7 +2,9 @@ import type { Command } from "../lib/args.ts";
 import { captureCommand } from "./capture.ts";
 import { doctorCommand } from "./doctor.ts";
 import { loginCommand } from "./login.ts";
+import { musicCommand } from "./music.ts";
 import { newCommand } from "./new.ts";
+import { sfxCommand } from "./sfx.ts";
 import { voiceCommand } from "./voice.ts";
 import { voicesCommand } from "./voices.ts";
 
@@ -14,4 +16,6 @@ export const COMMANDS: Record<string, Command> = {
   capture: captureCommand,
   voice: voiceCommand,
   voices: voicesCommand,
+  sfx: sfxCommand,
+  music: musicCommand,
 };

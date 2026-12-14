@@ -20,11 +20,12 @@ import { KokoroEngine, kokoroKeyParts } from "./kokoro.ts";
 
 const LOW_CONFIDENCE = 0.9;
 
+/** A paid call the user has not confirmed with --yes. The message says what would be spent. */
 export class PaidCallNotConfirmed extends Error {
   readonly scenes: string[];
   readonly chars: number;
-  constructor(engine: string, scenes: string[], chars: number) {
-    super(`${engine} would generate ${scenes.length} scene(s) (${scenes.join(", ")}), ${chars} characters; re-run with --yes to spend credits`);
+  constructor(message: string, scenes: string[] = [], chars = 0) {
+    super(message);
     this.scenes = scenes;
     this.chars = chars;
   }
@@ -128,7 +129,10 @@ export async function voiceProject(name: string, o: VoiceProjectOptions): Promis
   }
   const toGenerate = plan.filter((p) => p.scene.silent == null && !p.cached).map((p) => p.scene);
   const paidChars = engine.paid ? toGenerate.reduce((n, s) => n + s.spoken.length, 0) : 0;
-  if (paidChars > 0 && !o.yes) throw new PaidCallNotConfirmed(engine.id, toGenerate.map((s) => s.id), paidChars);
+  if (paidChars > 0 && !o.yes) {
+    const ids = toGenerate.map((s) => s.id);
+    throw new PaidCallNotConfirmed(`${engine.id} would generate ${ids.length} scene(s) (${ids.join(", ")}), ${paidChars} characters; re-run with --yes to spend credits`, ids, paidChars);
+  }
 
   await mkdir(voDir, { recursive: true });
   const voiced = scenes.filter((s) => s.silent == null);
