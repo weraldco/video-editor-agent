@@ -1,5 +1,5 @@
 .superpowers/
 node_modules/
-spikes/
+/spikes/
 videos/
 .env.local
