@@ -1,5 +1,11 @@
 .superpowers/
 node_modules/
 /spikes/
-videos/
+/videos/
 .env.local
+/library/music/*
+/library/sfx/*
+/library/voices/*
+!/library/**/.gitkeep
+**/.auth/
+.DS_Store
