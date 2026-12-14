@@ -7,6 +7,7 @@ import { newCommand } from "./new.ts";
 import { sfxCommand } from "./sfx.ts";
 import { voiceCommand } from "./voice.ts";
 import { voicesCommand } from "./voices.ts";
+import { zoomplanCommand } from "./zoomplan.ts";
 
 /** Every demoreel command, in the order `--help` lists them. */
 export const COMMANDS: Record<string, Command> = {
@@ -14,6 +15,7 @@ export const COMMANDS: Record<string, Command> = {
   new: newCommand,
   login: loginCommand,
   capture: captureCommand,
+  zoomplan: zoomplanCommand,
   voice: voiceCommand,
   voices: voicesCommand,
   sfx: sfxCommand,
