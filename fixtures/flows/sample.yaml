@@ -1,0 +1,14 @@
+# Flow for fixtures/sample-app. Tests replace `app` with the URL of the local fixture server.
+app: http://127.0.0.1:0
+clean:
+  - "#cookie-banner"
+steps:
+  - goto: /
+  - mark: 01-create
+  - click: { role: button, name: "New project" }
+  - type: { label: "Project name", text: "Launch week" }
+  - press: Enter
+  - waitFor: { text: "Launch week" }
+  - mark: 02-activity
+  - scroll: { to: "#activity", duration: 0.8 }
+  - hold: 0.5

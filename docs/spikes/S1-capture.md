@@ -28,3 +28,8 @@ Pass criteria met by the chosen mechanism: full 2× resolution, crisp 14 px text
 - Assembly: sort frames by timestamp (frames can arrive out of order); concat-demuxer list with `duration = max(0.001, next.ts - ts)` (last frame 1/60 s, last file repeated); encode `ffmpeg -f concat -safe 0 -i list.txt -vf fps=60 -c:v libx264 -crf 16 -pix_fmt yuv420p take.mp4` (use the project fps in place of 60).
 - Screencast frames are only emitted on change; a static page produces few frames, so the duration-based concat is what keeps timing right.
 - Output size for a 1440×900 @2× take: ~230 kbps for mostly static UI at CRF 16.
+
+## Amendment (Task 8)
+
+- The concat demuxer snaps image timestamps to a 1/25 s grid, coarser than a 60 fps frame, and stretched an 7.27 s take to 8.0 s. `record.ts` instead resamples to CFR itself (output frame k = latest screencast frame at or before t0 + k/fps, linked as a numbered sequence) and encodes with `-framerate <fps>`.
+- With that resampler the correction was re-measured on `fixtures/sample-app` (6 takes, backdrop pixel vs logged click): offsets after +32 ms were 21, 7, 4, 4, 22, 9 ms. The constant is now **+42 ms**, leaving every sample within ±12 ms (< 1 frame at 60 fps). Pinned by the slow test "click time matches the first frame that shows it (±1 frame)".
