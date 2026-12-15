@@ -1,0 +1,87 @@
+<template>
+  <!-- demoreel end card. Copy: data-var-text "product", "tagline", "cta", "url". Use only real facts about the product. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #scene-03-result-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(50% 50% at 50% 45%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%);
+    }
+    #scene-03-result-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      padding: 0 12%;
+      text-align: center;
+    }
+    #scene-03-result-product {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 120px;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    #scene-03-result-tagline {
+      font-family: var(--font-body);
+      font-size: 40px;
+      color: var(--muted);
+    }
+    #scene-03-result-tagline .dr-word {
+      display: inline-block;
+    }
+    #scene-03-result-cta {
+      margin-top: 18px;
+      padding: 22px 44px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 36px;
+    }
+    #scene-03-result-url {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="scene-03-result"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"product","type":"string","label":"Product","default":"Acme Projects"},{"id":"tagline","type":"string","label":"Tagline","default":"Your next project starts here."},{"id":"cta","type":"string","label":"Call to action","default":"Try it free"},{"id":"url","type":"string","label":"URL","default":"Local fixture · no signup required"}]'
+  >
+    <div id="scene-03-result-glow" data-layout-ignore></div>
+    <div id="scene-03-result-copy" class="clip" data-start="0" data-duration="__WINDOW__" data-track-index="0">
+      <div id="scene-03-result-wrap">
+        <h1 id="scene-03-result-product" data-var-text="product">Acme Projects</h1>
+        <p id="scene-03-result-tagline" data-var-text="tagline">Your next project starts here.</p>
+        <div id="scene-03-result-cta" data-var-text="cta">Try it free</div>
+        <p id="scene-03-result-url" data-var-text="url">Local fixture · no signup required</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#scene-03-result-glow", { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out" }, 0);
+      DemoReel.titleIn(tl, document.getElementById("scene-03-result-product"), "scale", 0.15);
+      DemoReel.titleIn(tl, document.getElementById("scene-03-result-tagline"), "stagger", 0.35);
+      tl.fromTo("#scene-03-result-cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.6);
+      tl.fromTo("#scene-03-result-url", { opacity: 0, y: 12 }, { opacity: 0.85, y: 0, duration: 0.45, ease: "power2.out" }, 0.75);
+      window.__timelines["scene-03-result"] = tl;
+    })();
+  </script>
+</template>

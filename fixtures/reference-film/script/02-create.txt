@@ -1,0 +1,1 @@
+Select New project to open the form. Give your project a name, like Launch week. Then press Enter to create it. Your new project appears in the list, right alongside the work that was already there.

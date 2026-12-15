@@ -1,0 +1,58 @@
+<template>
+  <!--
+    demoreel scene-02-create scene: a recorded take on a framed stage, with the planned camera and cursor.
+    - "take" (data-var-src): the take, e.g. assets/ui/<flow-id>/take.mp4.
+    - #scene-02-create-take data-media-start: where this scene starts inside the take (seconds); the camera and
+      cursor read it, so one take can feed several scenes. data-duration = the host's slot.
+    - #scene-02-create-zoomplan: paste assets/ui/<flow-id>/zoomplan.json here (renders never fetch).
+    Rename every "scene-02-create" id together (host id, data-composition-id, timeline key, element prefixes)
+    when a film has more than one scene-02-create scene.
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="scene-02-create"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"take","type":"string","label":"Take","default":"assets/ui/sample/take.mp4"}]'
+  >
+    <div id="scene-02-create-backdrop" class="dr-backdrop" data-layout-ignore></div>
+    <div id="scene-02-create-stage" class="dr-stage" data-layout-allow-overflow>
+      <div id="scene-02-create-cam" class="dr-cam">
+        <video id="scene-02-create-take" class="clip dr-take" src="assets/ui/sample/take.mp4" data-var-src="take" data-start="0" data-duration="__WINDOW__" data-media-start="__OFFSET__" data-track-index="0" muted playsinline></video>
+        <div id="scene-02-create-cursor" class="dr-cursor">
+          <div class="dr-cursor-ripple"></div>
+          <div class="dr-cursor-body"><img src="kit/assets/cursor.svg" alt="" /></div>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" id="scene-02-create-zoomplan">__ZOOMPLAN__</script>
+  </div>
+  <script>
+    (function () {
+      const plan = JSON.parse(document.getElementById("scene-02-create-zoomplan").textContent);
+      const host = document.querySelector('[data-composition-id="scene-02-create"]');
+      const W = Number((host && host.dataset.width) || 1920);
+      const H = Number((host && host.dataset.height) || 1080);
+      const stage = { w: plan.viewport.w * plan.stage.scale, h: plan.viewport.h * plan.stage.scale, scale: plan.stage.scale };
+      const box = document.getElementById("scene-02-create-stage");
+      Object.assign(box.style, { left: `${(W - stage.w) / 2}px`, top: `${(H - stage.h) / 2}px`, width: `${stage.w}px`, height: `${stage.h}px` });
+      const cam = document.getElementById("scene-02-create-cam");
+      Object.assign(cam.style, { width: `${stage.w}px`, height: `${stage.h}px` });
+      const offset = Number(document.getElementById("scene-02-create-take").dataset.mediaStart || 0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(box, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+      DemoReel.applyCamera(tl, cam, plan.camera, stage, plan.viewport, offset);
+      DemoReel.applyCursor(tl, document.getElementById("scene-02-create-cursor"), plan.cursor, stage, plan.viewport, offset);
+      window.__timelines["scene-02-create"] = tl;
+    })();
+  </script>
+</template>

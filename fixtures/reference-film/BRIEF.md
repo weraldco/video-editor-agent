@@ -1,0 +1,1 @@
+Make a 30–45 second narrated demo of the local fixture app for solo founders. Show creating a project named Launch week, use the real UI, local voice, captions, event-driven zoom and cursor, procedural SFX and a locally synthesized music pad. End with the requested editorial CTA “Try it free”. Acme Projects is a test fixture, not a commercial product.

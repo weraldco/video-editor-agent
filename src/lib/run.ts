@@ -42,13 +42,15 @@ export function kokoroPython(): string {
   return process.env.HYPERFRAMES_PYTHON || join(homedir(), ".demoreel", "kokoro-venv", "bin", "python");
 }
 
-/** The pinned HyperFrames CLI with telemetry and skill installs disabled. */
+/** The pinned local CLI: no telemetry, update polling, auto-upgrades or skill installs. */
 export function hf(args: string[], opts: { cwd?: string; inherit?: boolean } = {}): Promise<RunResult> {
   return run(hyperframesBin(), args, {
     cwd: opts.cwd,
     inherit: opts.inherit,
     env: {
       HYPERFRAMES_NO_TELEMETRY: "1",
+      HYPERFRAMES_NO_UPDATE_CHECK: "1",
+      HYPERFRAMES_NO_AUTO_INSTALL: "1",
       HYPERFRAMES_SKIP_SKILLS: "1",
       HYPERFRAMES_PYTHON: kokoroPython(),
     },

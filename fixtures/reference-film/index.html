@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  demoreel root composition (16:9). Copy to the project's index.html; copy each scene template it mounts
+  into compositions/. Scene hosts are back to back on lane 1; the wipe sits over the cut on lane 2; the
+  captions host spans the film on lane 3. After `demoreel voice`, paste assets/vo/audio.html where marked
+  and set each host's data-start/data-duration from assets/vo/timeline.json (or apply retime.plan.json).
+-->
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="kit/lib/camera.js"></script>
+    <script src="kit/lib/cursor.js"></script>
+    <script src="kit/lib/captions.js"></script>
+    <script src="kit/lib/titles.js"></script>
+    <link rel="stylesheet" href="kit/styles/tokens-clean.css" />
+    <link rel="stylesheet" href="kit/styles/stage.css" />
+    <link rel="stylesheet" href="kit/styles/captions.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-body);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1920" data-height="1080">
+      __HOSTS__
+      __AUDIO__
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
